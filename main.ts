@@ -1,6 +1,6 @@
 // news-image-20261206 — "Sunday 6 December 2026" front page.
 // Copies the bundled poster to the output directory as entry.png.
-import { copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -56,7 +56,11 @@ function main(): void {
   const bytes = statSync(src).size;
   if (bytes > MAX_BYTES) throw new Error(`entry.png is ${bytes} bytes, over the 1 MiB cap`);
   mkdirSync(outDir, { recursive: true });
-  copyFileSync(src, join(outDir, "entry.png"));
+  const outPath = join(outDir, "entry.png");
+  copyFileSync(src, outPath);
+  // The bundled asset may arrive read-only (mode 0444); the grader reads
+  // /output as another user, so leave the copy world-readable.
+  chmodSync(outPath, 0o644);
 }
 
 main();
