@@ -6,17 +6,18 @@
 
 Entry for the make.fun bounty [Sum up 6 December's world news in one image](https://make.fun/bounty/news-image-20261206).
 
-One 1024×1024 front page for Sunday 6 December 2026: **55 sourced stories,
-10 regions, 13 drawn scenes**, every story dated to Sunday 6 December 2026
-(any time zone), with a DATE DISCIPLINE box naming the 4–5 December events
-kept off the page.
+One 1024×1024 front page for Sunday 6 December 2026: **37 sourced stories,
+6 continents, 13 drawn scenes**, every story dated to Sunday 6 December 2026
+(any time zone), with a DATE CHECK box naming the 4–5 December events
+kept off the page. Every card carries its source and date, plus a
+confidence chip (OFFICIAL / CONFIRMED / REPORTED / CLAIM).
 
-Leads: Gambia's marble-ballot count under way (7.54% counted by 00:37 GMT,
-final result due Sunday night), three people rescued from a camper van in a
-Cheongdo river after 103.5mm of rain, and a fatal shark attack at Narooma.
-Events still to come at build time (F1 Abu Dhabi 13:00 UTC, Chess Game 10
-14:00 UTC, North London derby 16:30 UTC) are framed as today with their UTC
-times; no result is invented.
+Leads (field-consensus trio): Gambia's marble-ballot count (Barrow 38.2%
+in early partials at 00:37 GMT, official result due Sunday night), Iran's
+unverified claim that five tankers burned in the Strait of Hormuz, and the
+F1 Abu Dhabi finale with Isack Hadjar on maiden pole. Events still to come
+at build time (F1 13:00 UTC, Chess Game 10 14:00 UTC) are framed as today
+with their UTC times; no result is invented.
 
 `main.ts` (Node, `node:fs`/`node:path` only) validates the bundled PNG
 (signature, IHDR dimensions, 1 MiB cap) and copies it to the output
